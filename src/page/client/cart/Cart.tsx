@@ -47,16 +47,16 @@ const CartPage: React.FC = () => {
     const getCustomer = async () => {
       try {
         const getCustomer = await auth.getMe();
-        setCustomerId(getCustomer?.data?.customerId);
+        console.log("get customer: ", getCustomer.user.customerId)
+        setCustomerId(getCustomer.user.customerId);
       } catch (error) {
         navigate("/login");
         throw error;
       }
     };
     getCustomer();
-  });
+  }, []);
 
-  console.log("*************** customer id", customerId);
 
   const handleChange = ({
     fileList: newFileList,
