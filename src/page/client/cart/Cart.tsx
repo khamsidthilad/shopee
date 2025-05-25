@@ -17,6 +17,7 @@ import { Image } from "antd";
 import auth from "../../../api/auth";
 import { useNavigate } from "react-router-dom";
 
+
 const CartPage: React.FC = () => {
   const [cartItems, setCartItems] = useState<IProductItem[]>([]);
   const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
@@ -143,7 +144,7 @@ const CartPage: React.FC = () => {
         }
         return upload;
       }
-    } catch (error) {}
+    } catch (error) { }
   };
 
   const onCreateOrder = async (data: any) => {
@@ -275,7 +276,7 @@ const CartPage: React.FC = () => {
                       onClick={() => decreaseQty(item.pro_id.toString())}
                       icon={<MinusOutlined />}
                       size="small"
-                      // disabled={quantities[item.pro_id.toString()] === 1}
+                    // disabled={quantities[item.pro_id.toString()] === 1}
                     />
                     <span className="px-2 text-lg">
                       {quantities[item.pro_id] || 1}

@@ -11,6 +11,7 @@ import {
   IGetListBrand,
   IProductItem,
 } from "../../../types/admin/product/product";
+import Footer from "../Footer.";
 
 const Products: React.FC = () => {
   const navigate = useNavigate();
@@ -85,7 +86,7 @@ const Products: React.FC = () => {
   };
 
   return (
-    <div className="bg-gray-200">
+    <div className="bg-gray-200 ">
       <CarouselComponent
         images={[
           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfsKcLtcDvagrqCxPXwH7LG9Nddg1K83l6tQ&s",
@@ -95,7 +96,7 @@ const Products: React.FC = () => {
         ]}
       />
 
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center product-grid-container">
         <div className="w-[40%] py-4 px-10">
           <Input
             placeholder="Search brands"
@@ -180,6 +181,7 @@ const Products: React.FC = () => {
           </Row>
         </div>
       )}
+      <Footer/>
     </div>
   );
 };
