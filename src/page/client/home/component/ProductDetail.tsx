@@ -2,7 +2,9 @@ import React, { useEffect, useState } from "react";
 import product from "../../../../api/product";
 import { useNavigate, useParams } from "react-router-dom";
 import { IProductItem } from "../../../../types/admin/product/product";
-import { Button } from "antd";
+import { Button, Select } from "antd";
+import { ShoesSize } from "../../../../constant/status";
+
 
 const ProductDetail: React.FC = () => {
   const [productDetail, setProductDetail] = useState<IProductItem>();
@@ -20,6 +22,11 @@ const ProductDetail: React.FC = () => {
   }, []);
   const BASE_URL = "http://localhost:3003";
 
+  const options = Object.entries(ShoesSize).map(([key, value]) => ({
+    value,
+    label: value,
+  }));
+
   return (
     <div className="flex justify-center py-10">
       <div className="flex gap-4 w-full max-w-screen-lg">
@@ -29,8 +36,8 @@ const ProductDetail: React.FC = () => {
             crossOrigin="anonymous"
             src={
               `${BASE_URL}${productDetail?.pro_image}` ?
-              `${BASE_URL}${productDetail?.pro_image}` :
-              "/src/assets/shoes.jpeg"
+                `${BASE_URL}${productDetail?.pro_image}` :
+                "/src/assets/shoes.jpeg"
             }
             alt=""
             className="w-full object-cover"
@@ -48,6 +55,15 @@ const ProductDetail: React.FC = () => {
               currency: "Lak",
             }).format(productDetail?.pro_price ?? 0)}
           </p>
+          <div className="flex gap-4">
+            <h1>Size</h1>
+            <Select
+              defaultValue={ShoesSize.FOUR_TEEN}
+              style={{ width: 120 }}
+              onChange={(value) => console.log(value)}
+              options={options}
+            />
+          </div>
           <div className="py-4">
             <Button
               onClick={() => {
@@ -74,6 +90,8 @@ const ProductDetail: React.FC = () => {
         </div>
       </div>
     </div>
+    
   );
+       
 };
 export default ProductDetail;

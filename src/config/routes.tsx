@@ -16,6 +16,10 @@ import CartPage from "../page/client/cart/Cart";
 import BrandPage from "../page/admin/brand/BrandPage";
 import CreateBrand from "../page/admin/brand/component/CreateBrand";
 import Products from "../page/client/products/Products";
+import ReportProduct from "../page/admin/report/ReportProduct";
+import ReportCategory from "../page/admin/report/component/ReportCategory";
+import ReportSupplier from "../page/admin/report/reportsup/ReportSupplier";
+import ReportBrand from "../page/admin/report/ReportBrand";
 export const ROUTES: IRoute[] = [
   {
     path: "/Dashboard",
@@ -92,6 +96,29 @@ export const ROUTES: IRoute[] = [
     title: "Admin Brand",
     component: <CreateBrand />,
   },
+  {
+    path: "/report/product",
+    title: "Admin Report",
+    component: <ReportProduct />,
+  },
+  {
+    path: "/report/category",
+    title: "Admin Report",
+    component: <ReportCategory />,
+  },
+  {
+    path: "/report/supplier",
+    title: "Report Supplier",
+    component: <ReportSupplier />
+  },
+  {
+    path: "/report/brand",
+    title: "Report Brand",
+    component: <ReportBrand />,
+    
+  }
+  
+  
 ];
 
 export const AUTH_ROUTES: IRoute[] = [

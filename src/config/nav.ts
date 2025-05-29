@@ -43,4 +43,46 @@ export const MENU = (t: any): Array<IMenu> => [
     path: "/history",
     icon: "",
   },
+  {
+    name: t("Report"),
+    path: "/report",
+    icon: "",
+    subs: [
+      {
+        name: "report product",
+        path: "/report/product",
+        icon: "",
+      },
+      {
+        name: "report category",
+        path: "/report/category",
+        icon: "",
+      },
+      {
+        name: "report supplier",
+        path: "/report/supplier",
+        icon: "",
+      },
+      {
+        name: "report brand",
+        path: "/report/brand",
+        icon: "",
+      },
+      {
+        name: "report order",
+        path: "/report/order",
+        icon: "",
+      },
+      {
+        name: "report customer",
+        path: "/report/customer",
+        icon: "",
+      },
+      {
+        name: "report store order ",
+        path: "/report/storeorder",
+        icon: "",
+      },
+    ]
+  },
 ];

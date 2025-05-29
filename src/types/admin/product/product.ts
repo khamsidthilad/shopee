@@ -7,6 +7,7 @@ export interface ICategoryItem {
 }
 
 export interface ICategory {
+  id: number;
   cate_id: number;
   cate_name: string;
   cate_remark: string;

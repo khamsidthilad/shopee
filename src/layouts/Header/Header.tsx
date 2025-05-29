@@ -52,7 +52,7 @@ const Header = (props: {
           <div className="flex flex-grow items-center justify-start">
             {props.isClient && <h1 className="text-xl font-bold ">E-shop</h1>}
             {props.isClient && (
-              <div className="hidden lg:flex items-center">
+              <div className="flex items-center">
                 <Menu
                   mode="horizontal"
                   selectedKeys={[location.pathname]}
