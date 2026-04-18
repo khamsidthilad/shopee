@@ -1,7 +1,5 @@
 
 
-
-
 //when working success on feature and want to commit 
 
 git add .
